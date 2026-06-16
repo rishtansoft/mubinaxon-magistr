@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Boshlang'ich sinf o'quvchilari uchun geometriya va fazoviy tasavvurni rivojlantiruvchi interaktiv sayt.">
+<meta name="theme-color" content="#159FB0">
+<title>Geometriya olami — Fazoviy tasavvur sayti</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 39,25 60,25 43,38 50,60 32,46 14,60 21,38 4,25 25,25' fill='%23E3A52B' stroke='%231E4E8C' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="screen active" aria-labelledby="home-title">
+    <header class="site-header">
+      <span class="kicker">Boshlang'ich sinf · Matematika</span>
+      <div class="ornband" aria-hidden="true"></div>
+    </header>
+
+    <div class="hero">
+      <div class="medallion" id="medallion" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1 id="home-title">Geometriya <span class="ht">olami</span></h1>
+        <p class="lead">Nuqtadan shar-u kubgacha — shakllar dunyosini o'rganamiz va fazoviy tasavvurni rivojlantiramiz.</p>
+        <p class="tag">7–11 yoshli o'quvchilar uchun</p>
+        <div class="actions">
+          <button class="btn btn-primary" data-go="learn" aria-label="O'rganish bo'limini ochish">
+            <span class="btn-ic" aria-hidden="true">📘</span> O'rganish
+          </button>
+          <button class="btn btn-gold" data-go="topics" aria-label="Testni boshlash">
+            <span class="btn-ic" aria-hidden="true">✏️</span> Testni boshlash
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-cards" aria-label="Mavzular ko'rgazmasi">
+      <button class="home-card" data-lesson="yassi" aria-label="Yassi shakllar mavzusini o'rganish">
+        <div class="ic" id="hc1" aria-hidden="true"></div>
+        <h3>Yassi shakllar</h3>
+        <p>Uchburchak, kvadrat, doira va boshqalar</p>
+        <span class="hc-cta" aria-hidden="true">Mavzuni o'rganish →</span>
+      </button>
+      <button class="home-card" data-lesson="fazo" aria-label="Fazoviy munosabat mavzusini o'rganish">
+        <div class="ic" id="hc2" aria-hidden="true"></div>
+        <h3>Fazoviy munosabat</h3>
+        <p>Chap–o'ng, yuqori–past, ichida–tashqarida</p>
+        <span class="hc-cta" aria-hidden="true">Mavzuni o'rganish →</span>
+      </button>
+      <button class="home-card" data-lesson="hajm" aria-label="Hajmli jismlar mavzusini o'rganish">
+        <div class="ic" id="hc3" aria-hidden="true"></div>
+        <h3>Hajmli jismlar</h3>
+        <p>Kub, shar, silindr va konus</p>
+        <span class="hc-cta" aria-hidden="true">Mavzuni o'rganish →</span>
+      </button>
+    </div>
+
+    <aside class="teacher-note" role="note">
+      <span class="tn-ic" aria-hidden="true">👩‍🏫</span>
+      <div>
+        <strong>Ustozlar uchun:</strong> ushbu vositani darsda interaktiv doskada ham, o'quvchilar bilan birgalikda ham ishlatishingiz mumkin. Har bir javobdan so'ng bolaga tushuntirish beriladi.
+      </div>
+    </aside>
+
+    <footer class="foot">
+      <div class="foot-ornament" aria-hidden="true"></div>
+      <p>Milliy naqsh — geometrik shakllardan tuziladi. Geometriya bizning madaniyatimizda yashaydi.</p>
+    </footer>
+  </section>
+
+  <!-- ============ LEARN ============ -->
+  <section id="learn" class="screen" aria-labelledby="learn-title">
+    <div class="ornband" aria-hidden="true"></div>
+    <div class="topbar">
+      <button class="back" data-go="home" aria-label="Bosh sahifaga qaytish">
+        <span aria-hidden="true">←</span> Bosh sahifa
+      </button>
+      <h2 id="learn-title">Qisqacha ma'lumot</h2>
+    </div>
+    <p class="intro-line">Avval shakllar bilan tanishamiz, so'ng testda sinab ko'ramiz.</p>
+    <div class="learn-grid" id="learnGrid"></div>
+    <div class="learn-foot">
+      <button class="btn btn-gold" data-go="topics">Tayyorman — testni boshlash →</button>
+    </div>
+  </section>
+
+  <!-- ============ LESSON (mavzu chuqur o'rganish) ============ -->
+  <section id="lesson" class="screen" aria-labelledby="lessonTitle">
+    <div class="ornband" aria-hidden="true"></div>
+    <div class="topbar">
+      <button class="back" data-go="home" aria-label="Bosh sahifaga qaytish">
+        <span aria-hidden="true">←</span> Bosh sahifa
+      </button>
+      <h2 id="lessonTitle">Mavzu</h2>
+    </div>
+
+    <article class="lesson" id="lessonBody"></article>
+
+    <div class="lesson-foot">
+      <button class="btn btn-ghost" data-go="home">← Bosh sahifa</button>
+      <button class="btn btn-primary" id="lessonQuizBtn">🎯 Shu mavzudagi testni yechish →</button>
+    </div>
+  </section>
+
+  <!-- ============ TOPICS ============ -->
+  <section id="topics" class="screen" aria-labelledby="topics-title">
+    <div class="ornband" aria-hidden="true"></div>
+    <div class="topbar">
+      <button class="back" data-go="home" aria-label="Bosh sahifaga qaytish">
+        <span aria-hidden="true">←</span> Bosh sahifa
+      </button>
+      <h2 id="topics-title">Mavzuni tanlang</h2>
+    </div>
+    <p class="intro-line">Bir mavzuni tanlang yoki barcha savollarni birga yeching.</p>
+    <div class="topic-grid" id="topicGrid"></div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="quiz" class="screen" aria-labelledby="quizTitle">
+    <div class="ornband" aria-hidden="true"></div>
+    <div class="topbar">
+      <button class="back" id="quitBtn" aria-label="Mavzular ro'yxatiga qaytish">
+        <span aria-hidden="true">←</span> Mavzular
+      </button>
+      <h2 id="quizTitle">Test</h2>
+    </div>
+
+    <div class="quiz-head">
+      <div class="progress" aria-label="Test progressi">
+        <i id="prog"></i>
+      </div>
+      <span class="qcount" id="qcount">1 / 1</span>
+      <span class="stars" id="starCount" aria-live="polite">⭐ 0</span>
+      <span class="streak" id="streakCount" aria-live="polite" hidden>🔥 0</span>
+    </div>
+
+    <div class="qcard">
+      <div class="qprompt" id="qprompt"></div>
+      <div class="qmedia" id="qmedia" hidden></div>
+      <div class="opts" id="opts" role="radiogroup" aria-label="Javob variantlari"></div>
+      <div class="kbd-hint" aria-hidden="true">Klaviatura: <kbd>1</kbd>–<kbd>4</kbd> javob · <kbd>Enter</kbd> keyingisi · <kbd>Esc</kbd> orqaga</div>
+
+      <div class="feedback" id="feedback" role="status" aria-live="polite">
+        <div class="fh" id="fhead"></div>
+        <p id="fbody"></p>
+        <button class="btn btn-primary next" id="nextBtn">Keyingi savol →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="result" class="screen" aria-labelledby="rTitle">
+    <div class="ornband" aria-hidden="true"></div>
+    <div class="result">
+      <div class="badge" id="badge" aria-hidden="true"></div>
+      <h2 id="rTitle">Ajoyib!</h2>
+      <div class="score" id="rScore"></div>
+      <div class="starline" id="rStars" aria-label="Yulduz baho"></div>
+      <p class="msg" id="rMsg"></p>
+
+      <div class="result-stats">
+        <div class="rstat">
+          <span class="rstat-num" id="rPct">0%</span>
+          <span class="rstat-lbl">To'g'rilik</span>
+        </div>
+        <div class="rstat">
+          <span class="rstat-num" id="rBest">0</span>
+          <span class="rstat-lbl">Ketma-ket to'g'ri</span>
+        </div>
+        <div class="rstat">
+          <span class="rstat-num" id="rTime">0:00</span>
+          <span class="rstat-lbl">Vaqt</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="retryBtn">🔄 Qaytadan yechish</button>
+        <button class="btn btn-ghost" data-go="topics">Boshqa mavzu</button>
+        <button class="btn btn-ghost" id="reviewBtn" hidden>👀 Xatolarni ko'rib chiqish</button>
+      </div>
+
+      <div class="review" id="reviewBox" hidden>
+        <h3>Xatolaringiz ustida ishlaymiz</h3>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="reward" id="reward" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/shapes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
